@@ -1,6 +1,6 @@
 # dsh-plugin-cowork
 
-DeepSeek Harness（DSH）的“协同工作”插件：让同一个主机会话临时使用另一台已配对 Windows 设备上的文件、搜索和 PowerShell 环境。副机只执行工具，不运行第二个会思考的 Agent。
+DeepSeek Harness（DSH）的“协同工作”插件：让同一个主机会话临时使用另一台已配对 Windows 设备上的环境。切换后，副机 DSH 的“极简模式”（`minimal`）预设实际提供的工具（例如 `read_image`、持久 `pwsh`、`cua_run_code`）都在副机执行。副机只执行工具，不运行第二个会思考的 Agent。
 
 ## 安装
 
@@ -25,8 +25,10 @@ dsh plugin --profile <profile> add dsh-plugin-cowork
 
 ## 功能
 
-- 环境切换：`read`、`read_image`、`write`、`edit`、`apply_patch`、`glob`、`grep`、`pwsh` 在当前选中的环境执行；切回本机后恢复主机工具。
-- 5 个管理工具：`list_environments`、`environment_status`、`switch_environment`、`connect_device`、`disconnect_device`。
+- **环境工具与副机的极简模式同步**：连接时从副机本机 DSH 的 `minimal`（“极简模式”）预设读取实际可见的工具集并挂到当前主机会话。工具集可能包含 `read_image`、持久 `pwsh`、`cua_run_code`，以及该副机 DSH 全局层提供的其它工具。
+- 只同步工具定义（名称、描述、参数 schema）；**不引入该预设的 persona、系统提示词等语言性提示词**。副机的工具集在连接时快照，修改副机的极简模式预设后重新连接即可生效。
+- 切到副机后，环境工具集的调用都在副机执行（包括 CUA 等由副机实际提供的工具）；切回本机后恢复主机工具。
+- 5 个管理工具：`list_environments`、`environment_status`、`switch_environment`、`connect_device`、`disconnect_device`。它们始终在主机侧管理环境。
 - 设置页管理信任设备、配对、权限、监听与授权，并可测试连接和断开某个设备的所有会话。
 - 副机侧栏的“远程会话”只读页面记录每次调用的参数摘要、结果、错误和耗时。
 - 权限沿用 DSH 原生沙箱：仅可查看、工作区内修改、完全权限。实际权限取主机会话、设备条目、副机授权上限三者中最严者。
@@ -36,15 +38,16 @@ dsh plugin --profile <profile> add dsh-plugin-cowork
 - 配对使用一次性 6 位配对码，必须在副机上确认；连接用 32 字节随机共享密钥做 HMAC-SHA256 双向挑战响应。
 - 密钥保存在 DSH Credentials 中，不写入可展示的配置文件。
 - 这是本机用户可信环境之间的远程操作工具，不是多租户沙箱。只与自己的设备配对。
-- 在副机环境里，主机专有的浏览器、终端、CUA 等工具不会留作可调用的主机工具。
+- 在副机环境里，只有当前环境工具集可调用；其它主机工具会被限制，额外调用会被拒绝，不会回落主机。
 - DSH 关闭后连接和副机监听都会消失；连接状态保存在本进程内存中。
 
 ## 限制
 
 - 仅 Windows 11；未验证其他系统。
-- 未做两台物理机器间的实机远程验收（目前只做过同进程回环验收）。
+- 副机 DSH 必须具有可用的“极简模式”（`minimal`）预设；没有则无法建立环境。
+- 工具集来自副机的实际预设，可能因副机 DSH 版本、全局插件和设置而不同；需要 CUA 等能力时请先在副机 DSH 启用。
+- 副机的 persona、角色、计划等语言性提示词不会同步到主机环境。
 - 断开时在途的副机调用会明确失败，不会改在主机重跑。
-- 不支持终端、浏览器、CUA 等更多工具；环境预设只含文件、搜索与 PowerShell。
 
 ## License
 

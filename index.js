@@ -2,8 +2,8 @@
  * 协同工作 — Host 半边。
  *
  * 同一个主机 DSH Agent/Session；连接副机后，仅在显式切换环境时把当前会话的
- * 文件、搜索与 PowerShell 工具临时换成副机环境。副机侧只建一个工具型执行
- * 作用域（专用环境预设），不调用 LLM，不创建对话界面。
+ * 工具临时换成副机环境工具。副机侧用本机 DSH 的“极简模式”预设建一个工具型
+ * 执行作用域，不调用 LLM，不创建对话界面。
  */
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'

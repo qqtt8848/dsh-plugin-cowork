@@ -1,13 +1,14 @@
 ## 协同工作
 
-同一个主机 DSH agent、同一个会话。在会话的“环境”下拉里连接并切换到副机后，文件、搜索与
-PowerShell 工具转而调用副机；副机只执行工具，不运行第二个思考型代理。
+同一个主机 DSH agent、同一个会话。在会话的“环境”下拉里连接并切换到副机后，当前环境工具集
+转而调用副机；工具集连接时从副机本机 DSH 的“极简模式”（`minimal`）预设实际可见工具读取。
+只同步工具定义，不引入 persona/系统提示词等语言性提示词。副机只执行工具，不运行第二个思考型代理。
 
 ### 功能
 
 - 设置 → 协同工作：维护信任设备、权限、默认目录、一次性配对、全部断开、测试，以及本机作为副机。
-- 文件/搜索工具：`read`、`read_image`、`write`、`edit`、`apply_patch`、`glob`、`grep`；
-  Windows 命令：`pwsh`。
+- 环境工具：连接时从副机 DSH 的 `minimal` 预设实际可见工具集读取，可能包括 `read_image`、
+  持久 `pwsh`、`cua_run_code` 以及该 DSH 全局层提供的其它工具；不包含副机的语言性提示词。
 - 本机允许其他设备连接：监听地址、端口、配对确认、已授权主机与撤销。
 - 主机工具：`list_environments`、`switch_environment`、`environment_status`、
   `connect_device`、`disconnect_device`。
@@ -19,5 +20,6 @@ PowerShell 工具转而调用副机；副机只执行工具，不运行第二个
 
 ### 范围
 
-首版仅支持 Windows 11、DSH 0.3.0-rc.2。通信依赖 Tailscale/WireGuard 等既有加密网络；插件不做
-公网打洞。关闭 DSH 后副机不可连接。连接状态随主机 DSH 进程丢失，不自动恢复。
+支持 Windows 11、DSH 0.3.0-rc.2。通信依赖 Tailscale/WireGuard 等既有加密网络；插件不做
+公网打洞。关闭 DSH 后副机不可连接。连接状态随主机 DSH 进程丢失，不自动恢复。副机需有可用的
+`minimal` 预设；工具集在连接时快照，修改副机预设后需重新连接。

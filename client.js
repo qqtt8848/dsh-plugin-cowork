@@ -610,7 +610,7 @@ window.__ModuleLoader__.load({
 
       return h('label', {
         title: isRemote && current
-          ? `当前在副机「${current.name ?? current.label}」：文件、搜索与 PowerShell 操作的是副机。同一台副机同一时刻只供一个会话占用。`
+          ? `当前在副机「${current.name ?? current.label}」：环境工具集与副机 DSH 的极简模式同步，操作的是副机。同一台副机同一时刻只供一个会话占用。`
           : '当前环境是本机。同一台副机同一时刻只供一个会话占用；切换会把其它使用它的会话顶回本机（连接保留）。选择“连接并切换”的设备会先连接再切过去。',
         style: {
           display: 'inline-flex', alignItems: 'center', gap: '5px', minWidth: 0,
