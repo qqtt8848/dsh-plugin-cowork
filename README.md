@@ -28,6 +28,7 @@ dsh plugin --profile <profile> add dsh-plugin-cowork
 - **环境工具与副机的极简模式同步**：连接时从副机本机 DSH 的 `minimal`（“极简模式”）预设读取实际可见的工具集并挂到当前主机会话。工具集可能包含 `read_image`、持久 `pwsh`、`cua_run_code`，以及该副机 DSH 全局层提供的其它工具。
 - 只同步工具定义（名称、描述、参数 schema）；**不引入该预设的 persona、系统提示词等语言性提示词**。副机的工具集在连接时快照，修改副机的极简模式预设后重新连接即可生效。
 - 切到副机后，环境工具集的调用都在副机执行（包括 CUA 等由副机实际提供的工具）；切回本机后恢复主机工具。
+- 副机环境 Agent 没有自己的会话页。它通过 `cua_run_code` 等工具请求用户授权时，问题会转发到主机当前会话页，由你选择允许或拒绝后再传回副机，授权仍由 DSH 原生 CUA 机制校验。
 - 5 个管理工具：`list_environments`、`environment_status`、`switch_environment`、`connect_device`、`disconnect_device`。它们始终在主机侧管理环境。
 - 设置页管理信任设备、配对、权限、监听与授权，并可测试连接和断开某个设备的所有会话。
 - 副机侧栏的“远程会话”只读页面记录每次调用的参数摘要、结果、错误和耗时。

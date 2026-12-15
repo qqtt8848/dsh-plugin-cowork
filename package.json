@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-cowork",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "DeepSeek Harness 协同工作：在同一个会话里临时使用另一台已配对 Windows 设备的环境，工具集与副机 DSH 的极简模式预设同步。",
   "license": "MIT",
   "author": {
