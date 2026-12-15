@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "协同工作",
+    "description": "让同一个 DSH agent 连接副机后临时使用副机的文件、搜索与 PowerShell 环境，不创建第二个思考型代理。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "dsh-plugin-cowork",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness 协同工作：在同一个会话里临时使用另一台已配对 Windows 设备上的文件、搜索和 PowerShell 环境。",
+  "license": "MIT",
+  "author": {
+    "name": "qqtt8848",
+    "url": "https://github.com/qqtt8848"
+  },
+  "homepage": "https://github.com/qqtt8848/dsh-plugin-cowork#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qqtt8848/dsh-plugin-cowork.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qqtt8848/dsh-plugin-cowork/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cowork",
+    "remote",
+    "windows",
+    "powershell"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "README.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}

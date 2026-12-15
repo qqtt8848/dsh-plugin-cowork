@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Cowork",
+    "description": "Lets a host agent temporarily use a paired Windows machine's files, search, and PowerShell environment without creating another agent.",
+    "detail": "docs/DETAIL.md"
+  }
+}

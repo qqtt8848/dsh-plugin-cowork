@@ -1,0 +1,4 @@
+# 协同工作：一个 Host 插件行，Client 半边由 dsh.client 与 ./client 导出发现。
+- insert:
+    - id: cowork
+      name: "dsh-plugin-cowork"
